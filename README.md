@@ -51,6 +51,10 @@ scripts/sync-external-skills.sh  # 記録した版を取得（install.sh から�
 - 更新を pull したら、各マシンで `scripts/sync-external-skills.sh` を実行する
 - 新しく追加するときは `external-skills.json` に `name`・`repo`・`path`（upstream 内の SKILL.md があるディレクトリ）・`ref`・`sha` を書き、`.gitignore` に `.agents/skills/<name>/` を足す。`sha` は `gh api repos/<repo>/commits/<ref> --jq .sha` で調べる
 
+### Muse
+
+`.agents/skills/` のスキルを Muse（パーソナルエージェント）にも反映できます。Muse 固有の `skill.yaml` は `.muse/skills/` に分けて置き、Muse のクラウド側で `scripts/sync-muse-skills.sh` を実行して同期します。詳細は [.muse/README.md](.muse/README.md)。
+
 ### Windows
 
 Git Bash (MINGW/MSYS) で `./install.sh` を実行してください。

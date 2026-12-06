@@ -1,0 +1,5 @@
+name: "receipt-management"
+title: "Receipt Management"
+description: "Collect receipts in one master list, classify and track them to a monthly close, and draft income and profit reports from the closed numbers."
+category: "Work and knowledge"
+include_in_prompt: true
