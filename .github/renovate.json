@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "外部スキル（.agents/external-skills.json）の ref と sha を upstream の最新タグに追従させる",
+      "managerFilePatterns": ["/^\\.agents/external-skills\\.json$/"],
+      "matchStrings": [
+        "\"repo\":\\s*\"(?<depName>[^\"]+)\"[^}]*?\"ref\":\\s*\"(?<currentValue>[^\"]+)\"[^}]*?\"sha\":\\s*\"(?<currentDigest>[a-f0-9]{40})\""
+      ],
+      "datasourceTemplate": "github-tags"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "外部スキルは公開から 3 日待ってから自動マージする",
+      "matchFileNames": [".agents/external-skills.json"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true,
+      "ignoreTests": true
+    }
+  ]
+}

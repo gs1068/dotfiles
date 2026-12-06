@@ -41,12 +41,15 @@ scripts/claude-settings.sh diff   # 共通設定との差分と、ローカル�
 
 ### 外部スキル
 
-`.agents/skills/` には、自作スキルのほかに外部リポジトリのスキルも commit して置いています（Claude Code と Codex の両方から使うため）。
-外部スキルは `.agents/external-skills.json` に upstream と取り込んだ ref を登録します。
+外部リポジトリのスキルは本体を commit しません。`.agents/external-skills.json` に upstream と固定する版（`ref` のタグと、その commit の `sha`）だけを記録し、本体は `.agents/skills/` に取得します（Claude Code と Codex の両方から使うため）。
 
-- GitHub Actions（`.github/workflows/update-external-skills.yml`）が毎週 upstream の最新リリースを確認し、更新があれば PR を作る
-- 手動で更新するときは `scripts/update-external-skills.sh`（`gh` と `jq` が必要）
-- 新しく追加するときは `external-skills.json` に `name`・`repo`・`path`（upstream 内の SKILL.md があるディレクトリ）を書き、`ref` を空にしてスクリプトを実行する
+```bash
+scripts/sync-external-skills.sh  # 記録した版を取得（install.sh からも実行される。jq が必要）
+```
+
+- 版の更新は Renovate（`.github/renovate.json`）が行う。upstream に新しいタグが出ると `ref` と `sha` を書き換える PR を作り、自動でマージする
+- 更新を pull したら、各マシンで `scripts/sync-external-skills.sh` を実行する
+- 新しく追加するときは `external-skills.json` に `name`・`repo`・`path`（upstream 内の SKILL.md があるディレクトリ）・`ref`・`sha` を書き、`.gitignore` に `.agents/skills/<name>/` を足す。`sha` は `gh api repos/<repo>/commits/<ref> --jq .sha` で調べる
 
 ### Windows
 

@@ -9,6 +9,15 @@ source "$DOTFILES_DIR/scripts/deps.sh"
 echo ""
 source "$DOTFILES_DIR/scripts/link.sh"
 
+# 外部スキルの取得（本体は git 管理していないので、manifest の版を取得する）
+echo ""
+echo "=== Syncing external skills ==="
+if command -v jq &>/dev/null; then
+  bash "$DOTFILES_DIR/scripts/sync-external-skills.sh"
+else
+  echo "skip: jq not found"
+fi
+
 # zsh-abbr のセットアップ（zshが利用可能な場合）
 if command -v zsh &>/dev/null; then
   echo ""
